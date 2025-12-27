@@ -1,13 +1,15 @@
 :root {
   --primary-color: #ffffff;
-  --secondary-color: #87CEEB; /* Sky Blue */
-  --secondary-hover: #00BFFF; /* Deep Sky Blue */
+  --secondary-color: #87CEEB;
+  /* Sky Blue */
+  --secondary-hover: #00BFFF;
+  /* Deep Sky Blue */
   --text-main: #333333;
   --text-light: #777777;
   --bg-main: #f9f9f9;
   --border-color: #e0e0e0;
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
-  --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
   --radius: 8px;
 }
 
@@ -49,7 +51,8 @@ button {
   border-radius: var(--radius);
   font-weight: 500;
   transition: all 0.2s;
-  min-height: 44px; /* Touch-friendly size */
+  min-height: 44px;
+  /* Touch-friendly size */
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -128,9 +131,12 @@ button {
   }
 
   /* Touch-friendly spacing */
-  input, select, textarea {
+  input,
+  select,
+  textarea {
     min-height: 44px;
-    font-size: 16px; /* Prevents zoom on iOS */
+    font-size: 16px;
+    /* Prevents zoom on iOS */
   }
 }
 
@@ -230,15 +236,37 @@ img {
 }
 
 /* Responsive spacing */
-.p-1 { padding: 0.5rem; }
-.p-2 { padding: 1rem; }
-.p-3 { padding: 1.5rem; }
-.p-4 { padding: 2rem; }
+.p-1 {
+  padding: 0.5rem;
+}
 
-.m-1 { margin: 0.5rem; }
-.m-2 { margin: 1rem; }
-.m-3 { margin: 1.5rem; }
-.m-4 { margin: 2rem; }
+.p-2 {
+  padding: 1rem;
+}
+
+.p-3 {
+  padding: 1.5rem;
+}
+
+.p-4 {
+  padding: 2rem;
+}
+
+.m-1 {
+  margin: 0.5rem;
+}
+
+.m-2 {
+  margin: 1rem;
+}
+
+.m-3 {
+  margin: 1.5rem;
+}
+
+.m-4 {
+  margin: 2rem;
+}
 
 /* Text alignment utilities */
 .text-center {
@@ -275,3 +303,11 @@ img {
   }
 }
 
+/* Main footer */
+.main-footer {
+  text-align: center;
+  padding: 2rem 0;
+  margin-top: 4rem;
+  background-color: white;
+  border-top: 1px solid var(--border-color);
+}

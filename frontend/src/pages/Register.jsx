@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import './Register.css';
 
 const Register = () => {
      const [formData, setFormData] = useState({
@@ -55,58 +56,48 @@ const Register = () => {
      };
 
      return (
-          <div className="container" style={{ padding: '4rem 0', maxWidth: '500px' }}>
+          <div className="container auth-container">
                <div className="card">
-                    <h2 style={{ textAlign: 'center', marginBottom: '1.5rem', color: 'var(--secondary-color)' }}>Create Account</h2>
-                    {error && <div style={{ color: 'red', marginBottom: '1rem', textAlign: 'center' }}>{error}</div>}
+                    <h2 className="auth-title">Create Account</h2>
+                    {error && <div className="auth-error">{error}</div>}
 
-                    <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }} encType="multipart/form-data">
+                    <form onSubmit={handleSubmit} className="auth-form" encType="multipart/form-data">
 
                          {/* Profile Image Upload */}
-                         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: '1rem' }}>
-                              <div style={{
-                                   width: '100px',
-                                   height: '100px',
-                                   borderRadius: '50%',
-                                   backgroundColor: '#eee',
-                                   marginBottom: '0.5rem',
-                                   backgroundImage: `url(${imagePreview || ''})`,
-                                   backgroundSize: 'cover',
-                                   backgroundPosition: 'center',
-                                   display: 'flex',
-                                   alignItems: 'center',
-                                   justifyContent: 'center',
-                                   border: '2px solid var(--secondary-color)'
-                              }}>
-                                   {!imagePreview && <span style={{ color: '#999' }}>No Img</span>}
+                         <div className="avatar-upload-section">
+                              <div
+                                   className="avatar-preview"
+                                   style={{ backgroundImage: `url(${imagePreview || ''})` }}
+                              >
+                                   {!imagePreview && <span className="no-img-text">No Img</span>}
                               </div>
-                              <label className="btn" style={{ fontSize: '0.8rem', backgroundColor: '#eee', color: '#333' }}>
+                              <label className="btn upload-btn">
                                    Upload Photo
                                    <input type="file" accept="image/*" onChange={handleImageChange} style={{ display: 'none' }} />
                               </label>
                          </div>
 
-                         <div>
-                              <label style={{ display: 'block', marginBottom: '0.5rem' }}>Full Name</label>
-                              <input name="name" type="text" onChange={handleChange} style={{ width: '100%', padding: '0.5rem', borderRadius: '4px', border: '1px solid #ccc' }} required />
+                         <div className="form-group">
+                              <label className="form-label">Full Name</label>
+                              <input name="name" type="text" onChange={handleChange} className="form-input" required />
                          </div>
-                         <div>
-                              <label style={{ display: 'block', marginBottom: '0.5rem' }}>Email</label>
-                              <input name="email" type="email" onChange={handleChange} style={{ width: '100%', padding: '0.5rem', borderRadius: '4px', border: '1px solid #ccc' }} required />
+                         <div className="form-group">
+                              <label className="form-label">Email</label>
+                              <input name="email" type="email" onChange={handleChange} className="form-input" required />
                          </div>
-                         <div>
-                              <label style={{ display: 'block', marginBottom: '0.5rem' }}>Password</label>
-                              <input name="password" type="password" onChange={handleChange} style={{ width: '100%', padding: '0.5rem', borderRadius: '4px', border: '1px solid #ccc' }} required />
+                         <div className="form-group">
+                              <label className="form-label">Password</label>
+                              <input name="password" type="password" onChange={handleChange} className="form-input" required />
                          </div>
-                         <div>
-                              <label style={{ display: 'block', marginBottom: '0.5rem' }}>Confirm Password</label>
-                              <input name="confirmPassword" type="password" onChange={handleChange} style={{ width: '100%', padding: '0.5rem', borderRadius: '4px', border: '1px solid #ccc' }} required />
+                         <div className="form-group">
+                              <label className="form-label">Confirm Password</label>
+                              <input name="confirmPassword" type="password" onChange={handleChange} className="form-input" required />
                          </div>
 
-                         <button type="submit" className="btn btn-primary" style={{ marginTop: '1rem' }}>Sign Up</button>
+                         <button type="submit" className="btn btn-primary auth-submit-btn">Sign Up</button>
                     </form>
-                    <p style={{ marginTop: '1rem', textAlign: 'center' }}>
-                         Already have an account? <Link to="/login" style={{ color: 'var(--secondary-color)' }}>Log In</Link>
+                    <p className="auth-footer">
+                         Already have an account? <Link to="/login" className="auth-link">Log In</Link>
                     </p>
                </div>
           </div>

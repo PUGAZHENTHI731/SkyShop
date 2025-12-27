@@ -1,0 +1,113 @@
+.home-page {
+     /* Container for the whole page */
+}
+
+.loading-container,
+.error-container {
+     padding: 4rem;
+     text-align: center;
+}
+
+.error-container {
+     color: red;
+}
+
+.hero-banner {
+     width: 100%;
+     height: clamp(200px, 50vw, 400px);
+     background-size: cover;
+     background-position: center;
+     margin-bottom: 2rem;
+     position: relative;
+}
+
+.hero-banner.clickable {
+     cursor: pointer;
+}
+
+.hero-banner-title {
+     position: absolute;
+     bottom: 1rem;
+     left: 1rem;
+     right: 1rem;
+     background-color: rgba(0, 0, 0, 0.7);
+     color: white;
+     padding: clamp(0.5rem, 2vw, 1rem) clamp(1rem, 3vw, 2rem);
+     border-radius: 8px;
+     font-size: clamp(1rem, 3vw, 1.5rem);
+     font-weight: bold;
+}
+
+.trending-section {
+     margin-bottom: 4rem;
+}
+
+.section-title {
+     text-align: center;
+     margin-bottom: 2rem;
+}
+
+.empty-products-msg {
+     text-align: center;
+}
+
+.product-card-image {
+     height: 200px;
+     background-color: #f0f0f0;
+     margin-bottom: 1rem;
+     background-size: cover;
+     background-position: center;
+     cursor: pointer;
+}
+
+.no-image-placeholder {
+     display: flex;
+     height: 100%;
+     align-items: center;
+     justify-content: center;
+     color: #ccc;
+}
+
+.product-card h3 {
+     cursor: pointer;
+}
+
+.product-card-price {
+     color: var(--text-light);
+     margin-bottom: 0.5rem;
+}
+
+.product-card-actions {
+     display: grid;
+     grid-template-columns: 1fr 1fr;
+     gap: 0.5rem;
+}
+
+.product-card-btn {
+     width: 100%;
+     font-size: 0.9rem;
+     padding: 0.5rem;
+}
+
+.buy-now-home-btn {
+     width: 100%;
+     font-size: 0.9rem;
+     padding: 0.5rem;
+     background-color: #28a745;
+     color: white;
+     text-align: center;
+     text-decoration: none;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+}
+
+.view-all-container {
+     text-align: center;
+     margin-top: 2rem;
+}
+
+.view-all-btn {
+     border: 1px solid var(--secondary-color);
+     color: var(--secondary-color);
+}

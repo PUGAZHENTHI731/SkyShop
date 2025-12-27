@@ -36,13 +36,7 @@ function App() {
                 <Route path="/cart" element={<Cart />} />
               </Routes>
             </main>
-            <footer style={{
-              textAlign: 'center',
-              padding: '2rem 0',
-              marginTop: '4rem',
-              backgroundColor: 'white',
-              borderTop: '1px solid var(--border-color)'
-            }}>
+            <footer className="main-footer">
               <p>© 2025 SkyShop E-Commerce. All rights reserved.</p>
             </footer>
           </div>

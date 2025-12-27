@@ -3,6 +3,7 @@ import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 import { BarChart, Package, Users, Settings, Plus, X, ToggleLeft, ToggleRight } from 'lucide-react';
 import { API_BASE_URL, getImageUrl } from '../api/client';
+import './AdminDashboard.css';
 
 const AdminDashboard = () => {
      const { logout } = useAuth();
@@ -155,56 +156,55 @@ const AdminDashboard = () => {
 
      return (
           <div className="admin-dashboard">
-               <div className="container" style={{ padding: '2rem 0' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+               <div className="container shop-container">
+                    <div className="admin-header">
                          <h1>Admin Dashboard</h1>
-                         <button onClick={logout} className="btn" style={{ border: '1px solid #ccc' }}>Logout</button>
+                         <button onClick={logout} className="btn admin-logout-btn">Logout</button>
                     </div>
 
                     {/* Stats */}
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem', marginBottom: '3rem' }}>
-                         <div className="card" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                              <div style={{ padding: '1rem', backgroundColor: '#e0f7fa', borderRadius: '50%', color: 'var(--secondary-color)' }}>
+                    <div className="stats-grid">
+                         <div className="card stat-card">
+                              <div className="stat-icon">
                                    <Package size={24} />
                               </div>
-                              <div>
+                              <div className="stat-info">
                                    <h3>{stats.products}</h3>
-                                   <p style={{ color: '#777' }}>Total Products</p>
+                                   <p>Total Products</p>
                               </div>
                          </div>
-                         <div className="card" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                              <div style={{ padding: '1rem', backgroundColor: '#e0f7fa', borderRadius: '50%', color: 'var(--secondary-color)' }}>
+                         <div className="card stat-card">
+                              <div className="stat-icon">
                                    <Users size={24} />
                               </div>
-                              <div>
+                              <div className="stat-info">
                                    <h3>{stats.users}</h3>
-                                   <p style={{ color: '#777' }}>Active Users</p>
+                                   <p>Active Users</p>
                               </div>
                          </div>
-                         <div className="card" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                              <div style={{ padding: '1rem', backgroundColor: '#e0f7fa', borderRadius: '50%', color: 'var(--secondary-color)' }}>
+                         <div className="card stat-card">
+                              <div className="stat-icon">
                                    <BarChart size={24} />
                               </div>
-                              <div>
+                              <div className="stat-info">
                                    <h3>{stats.activeAds}</h3>
-                                   <p style={{ color: '#777' }}>Active Ads</p>
+                                   <p>Active Ads</p>
                               </div>
                          </div>
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 300px', gap: '2rem' }}>
+                    <div className="dashboard-layout">
                          {/* Products Section (Left) */}
                          <div className="card">
-                              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1.5rem', alignItems: 'center' }}>
+                              <div className="section-header">
                                    <h2>Products</h2>
                                    <button
-                                        className="btn btn-primary"
+                                        className="btn btn-primary add-btn"
                                         onClick={() => {
                                              setShowAddForm(!showAddForm);
                                              setIsEditing(false);
                                              setProductForm({ name: '', price: '', stock: '' });
                                         }}
-                                        style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
                                    >
                                         {showAddForm ? <X size={18} /> : <Plus size={18} />}
                                         {showAddForm ? 'Close' : 'Add New'}
@@ -213,32 +213,32 @@ const AdminDashboard = () => {
 
                               {/* Add/Edit Product Form */}
                               {showAddForm && (
-                                   <form onSubmit={handleSaveProduct} style={{ marginBottom: '2rem', padding: '1rem', background: '#f9f9f9', borderRadius: '8px' }}>
-                                        <h3 style={{ marginBottom: '1rem' }}>{isEditing ? 'Edit Product' : 'Add New Product'}</h3>
-                                        <div style={{ display: 'grid', gap: '1rem' }}>
+                                   <form onSubmit={handleSaveProduct} className="admin-form">
+                                        <h3>{isEditing ? 'Edit Product' : 'Add New Product'}</h3>
+                                        <div className="form-grid">
                                              <input
                                                   type="text" placeholder="Product Name" required
                                                   value={productForm.name} onChange={e => setProductForm({ ...productForm, name: e.target.value })}
-                                                  style={{ padding: '0.5rem', border: '1px solid #ccc', borderRadius: '4px' }}
+                                                  className="form-input-admin"
                                              />
-                                             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                                             <div className="form-row">
                                                   <input
                                                        type="number" placeholder="Price" step="0.01" required
                                                        value={productForm.price} onChange={e => setProductForm({ ...productForm, price: e.target.value })}
-                                                       style={{ padding: '0.5rem', border: '1px solid #ccc', borderRadius: '4px' }}
+                                                       className="form-input-admin"
                                                   />
                                                   <input
                                                        type="number" placeholder="Stock" required
                                                        value={productForm.stock} onChange={e => setProductForm({ ...productForm, stock: e.target.value })}
-                                                       style={{ padding: '0.5rem', border: '1px solid #ccc', borderRadius: '4px' }}
+                                                       className="form-input-admin"
                                                   />
                                              </div>
                                              <div>
-                                                  <label style={{ display: 'block', fontSize: '0.8rem', marginBottom: '0.2rem' }}>Image (Optional)</label>
+                                                  <label className="file-input-label">Image (Optional)</label>
                                                   <input
                                                        type="file" accept="image/*"
                                                        onChange={e => setProductImage(e.target.files[0])}
-                                                       style={{ padding: '0.5rem' }}
+                                                       className="p-1"
                                                   />
                                              </div>
                                              <button type="submit" className="btn btn-primary">{isEditing ? 'Update Product' : 'Save Product'}</button>
@@ -246,34 +246,32 @@ const AdminDashboard = () => {
                                    </form>
                               )}
 
-                              <div style={{ overflowX: 'auto' }}>
-                                   <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                              <div className="table-container">
+                                   <table className="admin-table">
                                         <thead>
-                                             <tr style={{ borderBottom: '2px solid #eee', textAlign: 'left' }}>
-                                                  <th style={{ padding: '0.5rem' }}>Image</th>
-                                                  <th style={{ padding: '0.5rem' }}>Name</th>
-                                                  <th style={{ padding: '0.5rem' }}>Price</th>
-                                                  <th style={{ padding: '0.5rem' }}>Stock</th>
-                                                  <th style={{ padding: '0.5rem' }}>Actions</th>
+                                             <tr>
+                                                  <th>Image</th>
+                                                  <th>Name</th>
+                                                  <th>Price</th>
+                                                  <th>Stock</th>
+                                                  <th>Actions</th>
                                              </tr>
                                         </thead>
                                         <tbody>
                                              {products.map(product => (
-                                                  <tr key={product.id} style={{ borderBottom: '1px solid #eee' }}>
-                                                       <td style={{ padding: '0.5rem' }}>
-                                                            <div style={{
-                                                                 width: '40px', height: '40px',
-                                                                 backgroundColor: '#eee',
-                                                                 backgroundImage: `url(${getImageUrl(product.image)})`,
-                                                                 backgroundSize: 'cover'
-                                                            }}></div>
+                                                  <tr key={product.id}>
+                                                       <td>
+                                                            <div
+                                                                 className="product-img-small"
+                                                                 style={{ backgroundImage: `url(${getImageUrl(product.image)})` }}
+                                                            ></div>
                                                        </td>
-                                                       <td style={{ padding: '1rem 0.5rem' }}>{product.name}</td>
-                                                       <td style={{ padding: '1rem 0.5rem' }}>${Number(product.price).toFixed(2)}</td>
-                                                       <td style={{ padding: '1rem 0.5rem' }}>{product.stock}</td>
-                                                       <td style={{ padding: '1rem 0.5rem' }}>
-                                                            <button onClick={() => handleEditClick(product)} style={{ color: 'var(--secondary-color)', border: 'none', background: 'none', marginRight: '1rem', cursor: 'pointer' }}>Edit</button>
-                                                            <button onClick={() => handleDelete(product.id)} style={{ color: 'red', border: 'none', background: 'none', cursor: 'pointer' }}>Delete</button>
+                                                       <td>{product.name}</td>
+                                                       <td>${Number(product.price).toFixed(2)}</td>
+                                                       <td>{product.stock}</td>
+                                                       <td>
+                                                            <button onClick={() => handleEditClick(product)} className="action-btn-edit">Edit</button>
+                                                            <button onClick={() => handleDelete(product.id)} className="action-btn-delete">Delete</button>
                                                        </td>
                                                   </tr>
                                              ))}
@@ -284,44 +282,47 @@ const AdminDashboard = () => {
 
                          {/* Ad Management Section (Right) */}
                          <div className="card">
-                              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+                              <div className="ad-header">
                                    <h2>Ads</h2>
-                                   <button onClick={() => setShowAdForm(!showAdForm)} className="btn btn-primary" style={{ padding: '0.25rem 0.5rem', fontSize: '0.8rem' }}>
+                                   <button onClick={() => setShowAdForm(!showAdForm)} className="btn btn-primary ad-add-btn">
                                         {showAdForm ? 'Cancel' : '+ Add Ad'}
                                    </button>
                               </div>
 
                               {showAdForm && (
-                                   <form onSubmit={handleAddAd} style={{ marginBottom: '1.5rem', padding: '1rem', background: '#f5f5f5', borderRadius: '4px' }}>
-                                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                                             <input type="text" placeholder="Ad Title" required value={adForm.title} onChange={e => setAdForm({ ...adForm, title: e.target.value })} style={{ padding: '0.4rem' }} />
-                                             <input type="text" placeholder="Link URL" value={adForm.link} onChange={e => setAdForm({ ...adForm, link: e.target.value })} style={{ padding: '0.4rem' }} />
-                                             <select value={adForm.position} onChange={e => setAdForm({ ...adForm, position: e.target.value })} style={{ padding: '0.4rem' }}>
+                                   <form onSubmit={handleAddAd} className="ad-form">
+                                        <div className="ad-form-grid">
+                                             <input type="text" placeholder="Ad Title" required value={adForm.title} onChange={e => setAdForm({ ...adForm, title: e.target.value })} className="ad-input" />
+                                             <input type="text" placeholder="Link URL" value={adForm.link} onChange={e => setAdForm({ ...adForm, link: e.target.value })} className="ad-input" />
+                                             <select value={adForm.position} onChange={e => setAdForm({ ...adForm, position: e.target.value })} className="ad-input">
                                                   <option value="home_banner">Home Banner</option>
                                                   <option value="sidebar">Sidebar</option>
                                              </select>
-                                             <input type="file" required accept="image/*" onChange={e => setAdImage(e.target.files[0])} style={{ padding: '0.4rem' }} />
+                                             <input type="file" required accept="image/*" onChange={e => setAdImage(e.target.files[0])} className="ad-input" />
                                              <button type="submit" className="btn btn-primary">Create Ad</button>
                                         </div>
                                    </form>
                               )}
 
-                              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                              <div className="ads-list">
                                    {ads.map(ad => (
-                                        <div key={ad.id} style={{ border: '1px solid #eee', padding: '0.5rem', borderRadius: '4px' }}>
-                                             <div style={{ height: '80px', backgroundImage: `url(${getImageUrl(ad.image)})`, backgroundSize: 'cover', backgroundPosition: 'center', marginBottom: '0.5rem' }}></div>
-                                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                                  <div>
-                                                       <h4 style={{ fontSize: '0.9rem', margin: 0 }}>{ad.title}</h4>
-                                                       <span style={{ fontSize: '0.7rem', color: '#777' }}>{ad.position}</span>
+                                        <div key={ad.id} className="ad-item">
+                                             <div
+                                                  className="ad-preview-img"
+                                                  style={{ backgroundImage: `url(${getImageUrl(ad.image)})` }}
+                                             ></div>
+                                             <div className="ad-info">
+                                                  <div className="ad-text">
+                                                       <h4>{ad.title}</h4>
+                                                       <span>{ad.position}</span>
                                                   </div>
-                                                  <button onClick={() => handleDeleteAd(ad.id)} style={{ color: 'red', border: 'none', background: 'none', cursor: 'pointer' }}>
+                                                  <button onClick={() => handleDeleteAd(ad.id)} className="action-btn-delete">
                                                        <X size={16} />
                                                   </button>
                                              </div>
                                         </div>
                                    ))}
-                                   {ads.length === 0 && <p style={{ color: '#999', textAlign: 'center' }}>No active ads</p>}
+                                   {ads.length === 0 && <p className="text-center text-light">No active ads</p>}
                               </div>
                          </div>
                     </div>

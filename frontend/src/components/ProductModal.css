@@ -1,0 +1,150 @@
+.modal-overlay {
+     position: fixed;
+     top: 0;
+     left: 0;
+     right: 0;
+     bottom: 0;
+     background-color: rgba(0, 0, 0, 0.5);
+     backdrop-filter: blur(5px);
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     z-index: 1000;
+}
+
+.modal-container {
+     background-color: white;
+     border-radius: 12px;
+     max-width: 800px;
+     width: 90%;
+     max-height: 90vh;
+     overflow: auto;
+     position: relative;
+     display: grid;
+     grid-template-columns: 1fr 1fr;
+     gap: 2rem;
+     padding: 2rem;
+     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.modal-close {
+     position: absolute;
+     top: 1rem;
+     right: 1rem;
+     background: none;
+     border: none;
+     cursor: pointer;
+     padding: 0.5rem;
+}
+
+.modal-image {
+     height: 400px;
+     background-color: #f8f9fa;
+     border-radius: 8px;
+     background-size: contain;
+     background-repeat: no-repeat;
+     background-position: center;
+}
+
+.modal-content {
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
+}
+
+.modal-title {
+     font-size: 2rem;
+     margin-bottom: 1rem;
+     color: #1a1a1a;
+}
+
+.modal-price {
+     font-size: 1.5rem;
+     color: var(--secondary-color);
+     font-weight: bold;
+     margin-bottom: 1rem;
+}
+
+.modal-meta {
+     display: flex;
+     align-items: center;
+     gap: 0.5rem;
+     margin-bottom: 2rem;
+}
+
+.stock-badge {
+     padding: 0.25rem 0.75rem;
+     border-radius: 20px;
+     font-size: 0.9rem;
+     font-weight: 500;
+}
+
+.stock-in {
+     background-color: #e3fcef;
+     color: #006644;
+}
+
+.stock-out {
+     background-color: #ffebe6;
+     color: #bf2600;
+}
+
+.modal-id {
+     font-size: 0.9rem;
+     color: #666;
+}
+
+.modal-description {
+     color: #666;
+     line-height: 1.6;
+     margin-bottom: 2rem;
+}
+
+.modal-actions {
+     display: grid;
+     grid-template-columns: 1fr 1fr;
+     gap: 1rem;
+}
+
+.cart-btn {
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     gap: 0.75rem;
+     padding: 1rem;
+     font-size: 1.1rem;
+}
+
+.buy-now-btn {
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     gap: 0.75rem;
+     padding: 1rem;
+     font-size: 1.1rem;
+     background-color: #28a745;
+     color: white;
+     text-decoration: none;
+}
+
+.buy-now-btn.disabled {
+     opacity: 0.5;
+     pointer-events: none;
+}
+
+@media (max-width: 767px) {
+     .modal-container {
+          grid-template-columns: 1fr;
+          padding: 1.5rem;
+          width: 95%;
+          gap: 1.5rem;
+     }
+
+     .modal-image {
+          height: 250px;
+     }
+
+     .modal-title {
+          font-size: 1.5rem;
+     }
+}

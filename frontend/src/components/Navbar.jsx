@@ -60,8 +60,8 @@ const Navbar = () => {
                          <Link to="/shop">Shop</Link>
                          <Link to="/contact">Contact</Link>
                          {user && user.role === 'admin' && (
-                              <Link to="/admin" style={{ color: 'var(--secondary-color)' }}>
-                                   <LayoutDashboard size={18} style={{ marginRight: '0.25rem', verticalAlign: 'middle' }} />
+                              <Link to="/admin" className="admin-link">
+                                   <LayoutDashboard size={18} className="admin-icon" />
                                    Admin
                               </Link>
                          )}
@@ -75,38 +75,30 @@ const Navbar = () => {
                          </Link>
 
                          {user ? (
-                              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                              <div className="user-profile">
                                    <div
-                                        style={{
-                                             width: '32px',
-                                             height: '32px',
-                                             borderRadius: '50%',
-                                             backgroundImage: `url(${user.avatar})`,
-                                             backgroundSize: 'cover',
-                                             backgroundPosition: 'center',
-                                             border: '2px solid var(--secondary-color)'
-                                        }}
+                                        className="avatar"
+                                        style={{ backgroundImage: `url(${user.avatar})` }}
                                         title={user.name}
                                    />
                                    <button
                                         onClick={handleLogout}
-                                        className="action-btn"
+                                        className="action-btn logout-btn"
                                         title="Logout"
-                                        style={{ background: 'none', border: 'none', cursor: 'pointer' }}
                                    >
                                         <LogOut size={24} />
                                    </button>
                               </div>
                          ) : (
-                              <Link to="/login" className="action-btn">
+                              <Link to="/login" className="action-btn login-btn">
                                    <User size={24} />
-                                   <span style={{ marginLeft: '0.5rem', fontSize: '0.9rem' }}>Login</span>
+                                   <span className="login-text">Login</span>
                               </Link>
                          )}
                     </div>
 
                     {/* Mobile Cart Icon (Always Visible) */}
-                    <Link to="/cart" className="action-btn hide-desktop" style={{ marginLeft: 'auto', marginRight: '0.5rem' }}>
+                    <Link to="/cart" className="action-btn hide-desktop mobile-cart">
                          <ShoppingCart size={24} />
                          <span className="badge">{cartCount}</span>
                     </Link>
@@ -140,8 +132,8 @@ const Navbar = () => {
                          <Link to="/contact" onClick={() => setShowMenu(false)}>Contact</Link>
 
                          {user && user.role === 'admin' && (
-                              <Link to="/admin" onClick={() => setShowMenu(false)} style={{ color: 'var(--secondary-color)' }}>
-                                   <LayoutDashboard size={18} style={{ marginRight: '0.5rem', verticalAlign: 'middle' }} />
+                              <Link to="/admin" onClick={() => setShowMenu(false)} className="admin-link">
+                                   <LayoutDashboard size={18} className="mobile-admin-icon" />
                                    Admin Panel
                               </Link>
                          )}
@@ -150,41 +142,23 @@ const Navbar = () => {
                          <div className="mobile-user-section">
                               {user ? (
                                    <>
-                                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.75rem', borderTop: '1px solid #eee' }}>
+                                        <div className="mobile-user-info">
                                              <div
-                                                  style={{
-                                                       width: '40px',
-                                                       height: '40px',
-                                                       borderRadius: '50%',
-                                                       backgroundImage: `url(${user.avatar})`,
-                                                       backgroundSize: 'cover',
-                                                       backgroundPosition: 'center',
-                                                       border: '2px solid var(--secondary-color)'
-                                                  }}
+                                                  className="mobile-avatar"
+                                                  style={{ backgroundImage: `url(${user.avatar})` }}
                                              />
-                                             <span style={{ fontWeight: '500' }}>{user.name}</span>
+                                             <span className="mobile-username">{user.name}</span>
                                         </div>
                                         <button
                                              onClick={() => { handleLogout(); setShowMenu(false); }}
-                                             style={{
-                                                  width: '100%',
-                                                  padding: '0.75rem',
-                                                  background: 'none',
-                                                  border: 'none',
-                                                  textAlign: 'left',
-                                                  cursor: 'pointer',
-                                                  display: 'flex',
-                                                  alignItems: 'center',
-                                                  gap: '0.5rem',
-                                                  color: '#d32f2f'
-                                             }}
+                                             className="mobile-logout-btn"
                                         >
                                              <LogOut size={20} />
                                              Logout
                                         </button>
                                    </>
                               ) : (
-                                   <Link to="/login" onClick={() => setShowMenu(false)} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.75rem', borderTop: '1px solid #eee' }}>
+                                   <Link to="/login" onClick={() => setShowMenu(false)} className="mobile-login-link">
                                         <User size={20} />
                                         Login
                                    </Link>
